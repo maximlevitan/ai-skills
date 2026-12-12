@@ -1,0 +1,19 @@
+.idea/
+*.iml
+.vscode/
+
+# Secrets (keep the committed examples)
+.env
+.env.*
+!.env.example
+
+# Editor swap/backup files (a swap file of .env holds secrets)
+*.swp
+*.swo
+*~
+*.pem
+*.key
+
+.claude
+.mcp.json
+.gemini
