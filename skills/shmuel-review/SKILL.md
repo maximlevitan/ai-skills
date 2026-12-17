@@ -14,7 +14,7 @@ Don't fix code here. After the user reads the report, offer to fix the confirmed
 
 Depth follows the track on the first line of decisions.md (see shmuel-investigate):
 
-- **S**: no ticket file; acceptance comes from the PR description or the conversation. Run Level 0, then one pass of `style-arch` and `correctness` yourself. Call the judge only if that pass finds a blocker or major.
+- **S**: no ticket file; acceptance comes from the PR description or the conversation. Run Level 0, then one pass of `style-arch` and `correctness` yourself, plus `security` when a security trigger (Level 1) matches. If the ticket states a security requirement, run `security` as one finder subagent instead. Call the judge only if a pass finds a blocker or major.
 - **M**: as below; in feature mode skip Level 3 unless the feature spans more than one repo.
 - **L**: everything below.
 
@@ -34,16 +34,16 @@ Run the checks the repo already has; install nothing. Typical: ruff or flake8, m
 Checklists per group: see Review groups at the end.
 
 Groups to run:
-- ticket mode: `style-arch` and `correctness` always, plus the ticket's Review groups (if absent, derive them from the paths in the diff). Add `billing` whenever the diff touches checkout, payment, booking, refunds or PSP code.
+- security triggers, any mode: add `security` whenever the diff touches login, tokens, 2FA/SAML, permissions, CORS, coupon or voucher codes, payments, webhooks or logging, or the ticket states a security requirement (anti-guessing, access, PII).
 - feature mode: every group that applies to any ticket.
 
 How:
-- ticket mode: one subagent, fresh context, runs the groups one after another as separate passes.
-- feature mode: one subagent per group, in parallel, each with a fresh context.
+- One subagent per group, in both modes, launched in ONE message so they run in parallel, each with a fresh context and only its own group's checklist.
+- If the Agent tool is unavailable, run the groups yourself one after another and say so in the report.
 
 Give each finder the diff commands, the context file paths, its group's checklist from Review groups pasted in full, and this brief:
 
-> Report findings only for code in this diff or behaviour it changes. For each: id, file:line, the problem, evidence (quote the code or trace the path), a concrete failure scenario, severity (blocker / major / minor / nit), confidence (high / medium / low), and a one-line fix. Stay inside your group. Under 500 words.
+> Report findings for code in this diff, behaviour it changes, and defects in the functions it touches (read each one in full at the head version, not only the hunk). Tag a defect the base branch already had `pre-existing` (check with `git show <base>:<path>`). For each: id, file:line, the problem, evidence (quote the code or trace the path), a concrete failure scenario, severity (blocker / major / minor / nit), confidence (high / medium / low), and a one-line fix. Stay inside your group. Under 500 words.
 
 ## Level 2: judge
 
@@ -53,6 +53,7 @@ One subagent with a fresh context: it sees the findings, not the finders' reason
 - **refute**: with counter-evidence (the guard that exists, the constraint that prevents it, the test that passes). "Seems unlikely" is not a refutation.
 - **re-grade**: change severity, with a reason.
 - **merge** duplicates.
+- **pre-existing**: confirm against the base branch. Grade it on its own merits; it never changes the merge verdict.
 
 When groups give conflicting advice, priority decides: security and money correctness > data integrity (transactions, idempotency, races) > business-logic correctness > performance > architecture and maintainability > style. The losing advice is refuted with the reason.
 
@@ -77,9 +78,10 @@ Write to `review/<ticket-NN | feature>-<date>.md` in the feature folder, then sh
 2. Minors and nits (at most 10 nits)
 3. Refuted: one line each with the reason, so the user can overrule the judge
 4. Needs a human decision: trade-offs the judge couldn't settle
-5. Level 0 tool results
+5. Follow-up: confirmed `pre-existing` findings, one suggested ticket title each. They don't count toward the verdict.
+6. Level 0 tool results
 
-End with counts per severity and a verdict: ready to merge, or fix blockers first.
+End with counts per severity (pre-existing counted separately) and a verdict: ready to merge, or fix blockers first.
 
 ## Review groups
 
@@ -110,6 +112,8 @@ Each section is pasted in full into one finder's prompt. Stack: Java (Spring Fra
 - Calculations and strategies match the spec's worked examples, including rounding.
 - Access at object level (queryset filtered by owner or tenant, `get_queryset`, `has_object_permission`), not only at endpoint level.
 - Tests assert spec behaviour, not implementation, and cover the failure scenarios.
+- Same rule on every path: for each field or value the diff changes, grep its other readers and writers (filters such as `min_*`/`max_*`, sorting, validators, serializers, API schema, cache keys) and check they apply the same rule.
+- Flag combinations: for each condition that combines flags or thresholds, walk every combination that occurs through every surface the ticket names (list, detail, bulk, cart). Different answers on two surfaces is a finding.
 
 ### security
 
@@ -127,6 +131,36 @@ Each section is pasted in full into one finder's prompt. Stack: Java (Spring Fra
     - Cloud & Infrastructure (Azure / AWS / Terraform / Docker / K8s / Helm): IAM least privilege, managed identities over connection strings, open S3/storage buckets, container root execution, overly broad RBAC scopes, secrets in Terraform state outputs.
 - Webhooks: signature verification, replay protection.
 - New dependencies: known vulnerabilities, abandoned packages.
+- **PCI DSS (card data):**
+  - CVV/CVC and other sensitive authentication data are never stored after authorization, not even encrypted (req. 3.3.1).
+  - A PAN shown or stored is masked to at most the first 6 and last 4 digits (req. 3.4.1).
+  - Card entry stays in the PSP's hosted page, iframe or tokenization; the backend handles tokens only. A new endpoint, field or column accepting a raw card number widens PCI scope: at least a major.
+  - Test fixtures use the PSP's test card numbers, never real ones.
+- **Logs and URLs:**
+  - Masking of sensitive data (PII, PAN, CVV, tokens) is deny-by-default on every write path: logger, PSP request/response bodies, audit rows, Slack, outgoing webhooks, Sentry and others, backend and frontend alike.
+  - Login, token, 2FA and SAML endpoints log no body, request or response (`skip_body_log`): masking misses TOTP codes and tokens.
+  - Nothing secret in a URL (ownership proof, card data, access ids): URLs land in access logs and Sentry. Use a header.
+- **Frontend:** CSP and the cookie banner in every frontend; on payment pages every script is authorized and integrity-checked (SRI; PCI req. 6.4.3).
+- **Trusting the request:** client IP only through the repo's single helper; `X-Client-IP` and the first `X-Forwarded-For` entry are set by the client.
+- **Server-side checks, not UI:**
+  - Every rule the UI enforces is enforced again on the backend.
+  - A shared site token identifies the site, not the buyer; it never grants access to a buyer's objects by id.
+  - Someone else's object answers exactly like a missing one: same status, body and response time.
+  - An id that grants access by itself (a link, a pass) is also short-lived and never logged.
+  - Django routes `HEAD` to `get()`: restrict the resource itself, not with a condition on the HTTP method.
+- **Login and lockouts:**
+  - A lockout expires on its own, with a per-visitor limit on top; a repeat lockout after expiry only raises an alert.
+  - Say "locked" only after a correct password; otherwise the response enumerates accounts.
+  - Password change requires the current password and server-side validation (`validate_password`).
+  - "Change password at next login" after a 2FA reset does not protect against a leaked password.
+- **Secrets and environments:**
+  - Not in command arguments, echoed output or files in the working tree (a `terraform plan -out` file is easy to commit).
+  - A leaked secret is fixed only by rotation at the issuer, not by deleting it from git or the vault. A rotated webhook secret keeps old and new values valid for the cache lifetime.
+  - One secret name in every environment, the value from that environment's vault; non-prod shares no keys, OAuth client ids or LLM deployments with prod.
+  - Secrets read at import need a restart to change, and a malformed value (broken JSON) crashes startup: validate before saving (`jq -e`).
+- **Webhooks, beyond the signature:** an unsigned webhook is only a signal: re-check the status with the provider server-to-server. Idempotent before retries are enabled; our response code must not make the provider resend.
+- **Cost and perimeter:** a paid call (LLM) runs only after the tenant check, the rate limit and the body-size limit. WAF, VPN or a closed dev/test is an infrastructure decision; protection in code never relies on it.
+- **Rollout:** a security flag defaults to `enforce`, the exception to "flags default off"; `observe` only explicitly and temporarily. Every security gate has a test that fails when the gate is removed.
 
 ### data
 
