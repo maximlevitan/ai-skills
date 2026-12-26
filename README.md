@@ -1,8 +1,7 @@
-# Portmanteau Developer Skills
+# Developer Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Claude Code & Gemini CLI](https://img.shields.io/badge/Platform-Claude%20Code%20%7C%20Gemini%20CLI-orange.svg)](README.md)
-[![Methodology: Lewis Carroll Portmanteau](https://img.shields.io/badge/Methodology-Portmanteau-purple.svg)](docs/concepts.md)
 
 Professional-grade developer skills for structured AI-assisted feature work—ranging from deep ticket investigation and project layer profiling to multi-agent hybrid reviews, verification, and operational runbooks.
 
@@ -22,7 +21,7 @@ Tuned for Django, PostgreSQL, Next.js, Azure/AWS, ETL pipelines, and multi-servi
 
 To eliminate redundant prefixes while preserving uniqueness, expressiveness, and clarity, our skills are named using **Lewis Carroll-style portmanteau words** (blending roots from two or three descriptive terms into a single, cohesive term):
 
-| Portmanteau Skill | Etymology (Blended Words) | Description & Purpose |
+| Skill | Etymology (Blended Words) | Description & Purpose |
 |---|---|---|
 | **[`/invequest`](skills/invequest/SKILL.md)** | *Investigate* + *Quest* | Deep ticket & codebase analysis, architecture/monolith profiling, active review mapping, and structured interview in rounds. |
 | **[`/scenispec`](skills/scenispec/SKILL.md)** | *Scenario* + *Specification* | Synthesizing investigation decisions and glossary terms into structured specs with numbered scenarios (`S1`, `S2`, ...). |
@@ -66,7 +65,7 @@ cd ~\ai-skills
 .\install.ps1
 ```
 
-Once installed, start a new assistant session and type `/` to see all available portmanteau skills.
+Once installed, start a new assistant session and type `/` to see all available skills.
 
 ---
 
@@ -84,7 +83,7 @@ git pull
 .\install.ps1
 ```
 
-The installer replaces every portmanteau skill in the target folder and cleans up any legacy `shmuel-*` skills.
+The installer replaces every skill in the target folder and cleans up any legacy `shmuel-*` skills.
 
 ---
 

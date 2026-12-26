@@ -1,3 +1,7 @@
+[🏠 Home](../README.md) &nbsp;|&nbsp; [📋 Features](features.md) &nbsp;|&nbsp; [📐 Concepts](concepts.md) &nbsp;|&nbsp; [🚀 Publishing](publishing.md)
+
+---
+
 # Key Features & Capabilities
 
 Our portmanteau skills suite introduces advanced engineering safeguards, AI token optimizations, and deep semantic analysis that transform AI assistants into rigorous engineering peers.
@@ -24,3 +28,9 @@ Our portmanteau skills suite introduces advanced engineering safeguards, AI toke
 ## 💬 5. Interactive UX & Context
 - **Progress Counters**: Displays progress before each question block (`[Question X of ~Y remaining (Round Z)]`).
 - **Contextual Explanations & Hints**: Formats questions to reveal their underlying essence and recommendation, accompanied by alternative hint options.
+
+---
+
+<div align="right">
+  <a href="concepts.md">Core Concepts & Architecture (Next) →</a>
+</div>

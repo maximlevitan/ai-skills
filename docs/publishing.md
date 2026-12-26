@@ -1,3 +1,7 @@
+[🏠 Home](../README.md) &nbsp;|&nbsp; [📋 Features](features.md) &nbsp;|&nbsp; [📐 Concepts](concepts.md) &nbsp;|&nbsp; [🚀 Publishing](publishing.md)
+
+---
+
 # Publishing & Sharing Skills for Claude Code & Gemini CLI
 
 This guide explains how you can publish, distribute, and share your portmanteau skills repository for general public use in **Claude Code** and **Gemini CLI**.
@@ -34,3 +38,12 @@ If you want your entire engineering team to automatically share and use these sk
 ## 🚀 3. Future Distribution Channels
 - **Community Plugin Registries**: As AI CLI ecosystems evolve, repositories structured with `SKILL.md` files in subdirectories are easily packable as plugins or npm modules.
 - **Dotfile Managers**: Users can include your repository in their dotfile managers (like Chezmoi or GNU Stow) to automatically symlink skills into their user home directories.
+
+---
+
+<div align="left">
+  <a href="concepts.md">← Core Concepts & Architecture (Previous)</a>
+</div>
+<div align="right">
+  <a href="../README.md">Home (Top) ↑</a>
+</div>

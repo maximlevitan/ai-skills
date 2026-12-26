@@ -1,3 +1,7 @@
+[🏠 Home](../README.md) &nbsp;|&nbsp; [📋 Features](features.md) &nbsp;|&nbsp; [📐 Concepts](concepts.md) &nbsp;|&nbsp; [🚀 Publishing](publishing.md)
+
+---
+
 # Core Concepts & Architecture
 
 This document outlines the foundational design principles, architectural patterns, and naming philosophy behind the Portmanteau Skills suite.
@@ -23,3 +27,12 @@ Unlike simple single-prompt queries, Shmuel skills orchestrate specialized AI ag
 - **Finders (Level 1)**: Independent subagents analyzing specific risk groups in parallel.
 - **Judge (Level 2)**: An independent arbiter using a strict anti-truncation mandate to confirm, refute, or re-grade finder findings.
 - **Architect (Level 3)**: Cross-cutting analysis of service boundaries, contract drifts, and ADR compliance.
+
+---
+
+<div align="left">
+  <a href="features.md">← Features & Capabilities (Previous)</a>
+</div>
+<div align="right">
+  <a href="publishing.md">Publishing & Distribution (Next) →</a>
+</div>
