@@ -1,16 +1,16 @@
 ---
-name: shmuel-runbook
-description: "Write deploy, rollback and post-deploy verification runbooks for a finished feature from its plan, tickets and merged diff. Use only when the user invokes /shmuel-runbook."
+name: execbook
+description: "Write deploy, rollback and post-deploy verification runbooks for a finished feature from its plan, tickets and merged diff. Use only when the user invokes /execbook."
 disable-model-invocation: true
 ---
 
 # Runbooks
 
-Input: plan.md (deploy outline), tickets, matrix.md, and the merged changes in every repo. Output in the feature folder (see shmuel-investigate): `runbooks/deploy.md`, `runbooks/rollback.md`, `runbooks/post-deploy.md`, using the templates at the end.
+Input: plan.md (deploy outline), tickets, matrix.md, and the merged changes in every repo. Output in the feature folder (see invequest): `runbooks/deploy.md`, `runbooks/rollback.md`, `runbooks/post-deploy.md`, using the templates at the end.
 
 Write only; execute nothing.
 
-Tracks (see shmuel-investigate): S needs no runbook. M: all three only if the change has migrations, infra changes, flags, backfills or new background jobs; otherwise post-deploy.md alone. L: all three, always.
+Tracks (see invequest): S needs no runbook. M: all three only if the change has migrations, infra changes, flags, backfills or new background jobs; otherwise post-deploy.md alone. L: all three, always.
 
 ## 1. Inventory what actually changed
 
@@ -51,7 +51,7 @@ Show the user: the point of no return, irreversible migrations, all FILL markers
 Release: <tag or version per repo> · Window: <estimated duration> · Owner: <<FILL: name>>
 
 ## Preconditions
-- [ ] All tickets merged; /shmuel-verify says continue; feature review has no open blockers
+- [ ] All tickets merged; /vericheck says continue; feature review has no open blockers
 - [ ] Backup or snapshot: <command or link>
 - [ ] Flags exist and are OFF: <flags>
 - [ ] Env vars and secrets set in <environment>: <list>

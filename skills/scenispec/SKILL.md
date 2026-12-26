@@ -1,13 +1,13 @@
 ---
-name: shmuel-spec
-description: "Turn a /shmuel-investigate session and its decisions.md into spec.md with numbered scenarios. Use only when the user invokes /shmuel-spec."
+name: scenispec
+description: "Turn an /invequest session and its decisions.md into spec.md with numbered scenarios. Use only when the user invokes /scenispec."
 ---
 
 # Write the spec
 
-Track S skips this step (see shmuel-investigate). Track M: omit every section that doesn't apply. Track L: all sections.
+Track S skips this step (see invequest). Track M: omit every section that doesn't apply. Track L: all sections.
 
-Synthesis, not interview. Build `spec.md` in the feature folder (see shmuel-investigate) from the conversation, `decisions.md`, ADRs and the code. Where docs and code disagree, describe the system as the code and configs show it (see Doc drift in decisions.md). If something needed is missing, put it under Open questions and tell the user to settle it with /shmuel-investigate; don't guess.
+Synthesis, not interview. Build `spec.md` in the feature folder (see invequest) from the conversation, `decisions.md`, ADRs and the code. Where docs and code disagree, describe the system as the code and configs show it (see Doc drift in decisions.md). If something needed is missing, put it under Open questions and tell the user to settle it with /invequest; don't guess.
 
 Use GLOSSARY terms if the repo has a glossary. No file paths or code: they go stale. Exception: a schema, state machine or type shape that states a decision more precisely than prose.
 
@@ -56,7 +56,7 @@ Feature flag, deploy-order constraints, backward compatibility, rollback limits.
 ## Out of scope
 
 ## Open questions
-Must be empty before /shmuel-slice.
+Must be empty before /slicetract.
 ```
 
 ## Rules for scenarios
@@ -65,4 +65,4 @@ Must be empty before /shmuel-slice.
 - Failure paths (payment declined, supplier timeout, out of stock, no permission) are scenarios of their own, not footnotes.
 - Every acceptance line must be checkable by a test or a concrete manual step.
 
-After writing, ask the user to read and correct it. The next step is /shmuel-slice.
+After writing, ask the user to read and correct it. The next step is /slicetract.

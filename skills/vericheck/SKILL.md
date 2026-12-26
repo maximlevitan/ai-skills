@@ -1,14 +1,14 @@
 ---
-name: shmuel-verify
+name: vericheck
 description: "Check a feature against matrix.md and 00-contract.md: scenario coverage, backend/frontend contract drift, a passing test per scenario. Use after a wave of tickets merges or before a feature review."
 ---
 
 # Verify
 
 A cross-cutting check of what is built against what was planned. Read-only on code: report, don't fix.
-Output: `verify.md` in the feature folder (see shmuel-investigate). Overwrite it each run and append one history line at the bottom: date, commit per repo, verdict.
+Output: `verify.md` in the feature folder (see invequest). Overwrite it each run and append one history line at the bottom: date, commit per repo, verdict.
 
-Tracks (see shmuel-investigate): S skips it. M: run once, before the last review. L: after each wave of merged tickets and before /shmuel-review feature.
+Tracks (see invequest): S skips it. M: run once, before the last review. L: after each wave of merged tickets and before /revjudge feature.
 
 ## 1. Coverage
 

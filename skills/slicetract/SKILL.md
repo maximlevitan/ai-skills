@@ -1,14 +1,19 @@
 ---
-name: shmuel-slice
-description: "Split spec.md into per-repo tickets (foundation layers first, then vertical slices per domain) with 00-contract.md, a scenario matrix and plan.md. Use only when the user invokes /shmuel-slice."
+name: slicetract
+description: "Split spec.md into per-repo tickets (foundation layers first, then vertical slices per domain) with 00-contract.md, a scenario matrix and plan.md. Use only when the user invokes /slicetract."
 ---
 
 # Slice the feature
 
-Input: `spec.md` in the feature folder (see shmuel-investigate), plus decisions.md, ADRs and the code of every repo involved.
+Input: `spec.md` in the feature folder (see invequest), plus decisions.md, ADRs and the code of every repo involved.
 Output in the same folder: `tickets/00-contract.md`, `tickets/NN-<repo>-<slug>.md`, `matrix.md`, `plan.md`.
 
-Tracks (see shmuel-investigate): S skips this step. M: tickets, matrix and a short plan.md (Summary, Estimates, Deploy order). L: everything below.
+Tracks (see invequest): 
+- **Track S**: trivial tasks skip this step entirely.
+- **Track M (Standard) & Track L (Critical)**: require slicing. Slicing starts *only* for medium and complex tasks. 
+- **Subtask Count & PR Strategy Rule**:
+  - Desirably propose **no more than 3 subtasks** per wave/feature. If more than 3 subtasks are needed, pause and ask the user for confirmation.
+  - For both medium-complexity (M) and complex (L) tasks, explicitly ask the user: **"Do you want to implement all subtasks in a single PR (per repo) or across different PRs?"** Record this decision in decisions.md.
 
 ## Slicing rules
 
@@ -26,7 +31,7 @@ Tracks (see shmuel-investigate): S skips this step. M: tickets, matrix and a sho
 5. **Frontend** slices live in the frontend repo, paired with the backend slice for the same scenarios. They build against `00-contract.md` (mocks if needed) and are blocked by the backend slice only when that's impossible.
 6. **Size budget**: fits one fresh context window; a PR a human reviews in one sitting (about 400 changed lines, excluding generated code and migrations). Too big: split by scenario, not by layer.
 7. **Prefactoring** that makes the change easy goes first, as its own ticket.
-8. **Docs**: each ticket's acceptance includes updating the docs it makes stale (README, API docs, `.env.example`). Doc drift and diagrams are handled by /shmuel-docs after the last wave, not in tickets.
+8. **Docs**: each ticket's acceptance includes updating the docs it makes stale (README, API docs, `.env.example`). Doc drift and diagrams are handled by /docdiag after the last wave, not in tickets.
 
 ## 00-contract.md
 
@@ -54,7 +59,7 @@ Behaviour from the user's or caller's side.
 Constraints from decisions and ADRs. No file paths.
 ```
 
-Review groups (used by shmuel-review): always `style-arch`, `correctness`, plus by scope:
+Review groups (used by revjudge): always `style-arch`, `correctness`, plus by scope:
 
 | Scope | Add |
 |---|---|
@@ -96,7 +101,7 @@ Effort: sum of O / L / P. Calendar: along the critical path.
 Unknowns that widen the range: <list>
 
 ## Deploy order (outline)
-infra → migrations (expand) → backend → workers → frontend → flags on → backfills → post-deploy checks → cleanup (later release). Adjusted for this feature; /shmuel-runbook expands it.
+infra → migrations (expand) → backend → workers → frontend → flags on → backfills → post-deploy checks → cleanup (later release). Adjusted for this feature; /execbook expands it.
 
 ## Risks
 What · likelihood/impact · mitigation

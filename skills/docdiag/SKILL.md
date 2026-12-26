@@ -1,14 +1,14 @@
 ---
-name: shmuel-docs
-description: "Bring docs in line with the code after implementation: fix doc drift, update README, API and env docs, and for complex work draw PlantUML diagrams (architecture, deployment, processing) with PNG renders. Use only when the user invokes /shmuel-docs."
+name: docdiag
+description: "Bring docs in line with the code after implementation: fix doc drift, update README, API and env docs, and for complex work draw PlantUML diagrams (architecture, deployment, processing) with PNG renders. Use only when the user invokes /docdiag."
 disable-model-invocation: true
 ---
 
 # Update docs and diagrams
 
-Runs after the last implementation wave: before /shmuel-verify in track M, before /shmuel-review feature in track L. Docs describe the system as the code now is, so derive everything from code, configs and manifests; existing docs are only something to correct.
+Runs after the last implementation wave: before /vericheck in track M, before /revjudge feature in track L. Docs describe the system as the code now is, so derive everything from code, configs and manifests; existing docs are only something to correct.
 
-Tracks (see shmuel-investigate): S doesn't use this skill (stale docs are fixed in the PR). M: docs; diagrams only for a new integration or resource (deployment) or a new multi-step flow (processing). L: docs and every diagram type that applies.
+Tracks (see invequest): S doesn't use this skill (stale docs are fixed in the PR). M: docs; diagrams only for a new integration or resource (deployment) or a new multi-step flow (processing). L: docs and every diagram type that applies.
 
 ## 1. Docs
 
