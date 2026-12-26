@@ -30,28 +30,45 @@ To eliminate redundant prefixes while preserving uniqueness, expressiveness, and
 
 Feature documents live in `docs/features/<slug>/`, or in the folder your CLAUDE.md names.
 
-## Install
+## Installation
 
+The installer script interactively prompts you to choose your target AI assistant CLI:
+- **1) Claude Code** (default, installs to `~/.claude/skills`)
+- **2) Gemini CLI** (installs to `~/.gemini/skills`)
+
+### Linux & macOS
 ```bash
-git clone https://github.com/OWNER/portmanteau-skills.git ~/portmanteau-skills
-~/portmanteau-skills/install.sh
+git clone https://github.com/maximlevitan/ai-skills.git ~/maximlevitan-ai-skills
+cd ~/maximlevitan-ai-skills
+chmod +x install.sh
+./install.sh
 ```
 
-Then start a new session and type `/` to see the skills (`/invequest`, `/scenispec`, `/slicetract`, `/revjudge`, `/docdiag`, `/vericheck`, `/execbook`).
-
-To install into one project instead (and commit them for everyone working on it):
-
-```bash
-~/portmanteau-skills/install.sh path/to/project/.claude/skills
+### Windows (PowerShell)
+Open PowerShell and run:
+```powershell
+git clone https://github.com/maximlevitan/ai-skills.git ~\maximlevitan-ai-skills
+cd ~\maximlevitan-ai-skills
+.\install.ps1
 ```
+
+Once installed, start a new assistant session and type `/` to see the skills (`/invequest`, `/scenispec`, `/slicetract`, `/revjudge`, `/docdiag`, `/vericheck`, `/execbook`).
 
 ## Update
 
+### Linux & macOS
 ```bash
-git -C ~/portmanteau-skills pull && ~/portmanteau-skills/install.sh
+git -C ~/maximlevitan-ai-skills pull && ~/maximlevitan-ai-skills/install.sh
 ```
 
-`install.sh` replaces every portmanteau skill in the target folder and removes legacy `shmuel-*` or obsolete skills.
+### Windows (PowerShell)
+```powershell
+cd ~\maximlevitan-ai-skills
+git pull
+.\install.ps1
+```
+
+The installer replaces every portmanteau skill in the target folder and cleans up any legacy `shmuel-*` skills.
 
 ## Contributing
 
